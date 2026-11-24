@@ -3,11 +3,24 @@
 #include "pins.h"      // pin tanımlamalarının kütüphanesi
 #include <SPI.h>       // spi iletişimi kütüphanesi
 
+
+uint8_t readRegister(uint8_t address)  // burada adress fonksiyonu çağırdığızda readRegister(0x42) dediğinde mesela address = 0x42 olacak 
+{
+    digitalWrite(SLAVE1_CS, LOW);
+    SPI.transfer(address);
+    delay(10);
+    uint8_t value = SPI.transfer(0x00);  // dönen değeri value ye atıyoruz elde tutmamız gerek döndüreceğiz sonrasında dışarı cünkü
+    digitalWrite (SLAVE1_CS, HIGH);  // iletişimi bitiriyoruz ra01 e artık beni dinleme benle iletişimi bitir diyoruz
+    return value;  // value değerini fonksiyonun dışına değer olarak döndürür cünkü biz fonk u çağırında bir değer döndürmemiz gerek karşılığında
+}
+
 void setup()
 {
 
     Serial.begin(115200);                            // uart üzerinden espyi dinleyebilmek için serial A.K.A serial monitör
-    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, SLAVE1_CS); // SPI ile lora ve espnin haberleşmesini sağlamak gerek bu komut ile spi donanım birimine pinleri yüklüyoruz. Veri aktarımı yok bu komutta
+    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI, SLAVE1_CS); // SPI ile lora ve espnin haberleşmesini sağlamak gerek bu komut spi donanım birimine pinleri yüklüyoruz. Veri aktarımı yok bu komutta
+
+    //! --- PIN INPUT OUTPUTLARI AYARLAMASI ---
 
     pinMode(SLAVE1_CS, OUTPUT);
     digitalWrite(SLAVE1_CS, HIGH); // cs ile seçmek için pin i low yapmak lazım normalde ama bu pinin ilk açılışta high olması lazım ondan böyle kodlanıyor seçmek istediğimizde low a çekeceğiz
@@ -18,6 +31,8 @@ void setup()
     pinMode(SLAVE1_DIO0, INPUT);
     digitalRead(SLAVE1_DIO0);
 
+    //! --- ---
+
     digitalWrite(SLAVE1_RST, LOW); // slave i resetledik
     delay(10);
     digitalWrite(SLAVE1_RST, HIGH); // reseti durdurduk
@@ -26,12 +41,7 @@ void setup()
     SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0)); //? SPI haberleşme ayarları: 1 MHz saat hızı, MSB öncelikli bit sırası ve SPI Mod 0.
     delay(10);
 
-    digitalWrite(SLAVE1_CS, LOW); // slave e beni dinlemeye başla dedik
-    SPI.transfer(0x42);           // MOSI üzerinden slave e register adresi göndeririz karşılığında da sonraki clockta registerin içindeki değeri alacağız
-    delay(10);
-
-    uint8_t version = SPI.transfer(0x00); // burada 0x00 yollanırken karşıdan da 0x42 nin cevabı alınır o yüzden okumayı bu şekilde yaparız
-    digitalWrite(SLAVE1_CS, HIGH);        // slave in bizi dinlemeyi bırakması ve elimizdeki veriler ile iş yapmak için
+    uint8_t version = readRegister(0x42);  // 0x42 registerini okur geriye registerin değerini döndürür ve version değişkeninin içine atar
     Serial.print("SX1278 Version: 0x");
     Serial.println(version, HEX);
 
@@ -53,7 +63,7 @@ void setup()
     //! Her seferinde low high yapmak zorundayız yoksa ilkini 0x01 e sonrakileri 0x02 0x03 e falan yazıyor
 
     digitalWrite(SLAVE1_CS, LOW); // slave e beni dinlemeye başla dedik
-    SPI.transfer(0x81);           // slave in 0000 0001 adresli regine yazma yapacağım infosu
+    SPI.transfer(0x81);           // slave in 0000 0001 adresli regine yazma yapacağım infosu. 
     SPI.transfer(0x01);           // slave i FSK/OOK seçimi ile standby moduna sokuyoruz. reset sonrası zaten bu halde ama emniyet kemeri gibi düşün ne olur ne olmaz
     digitalWrite(SLAVE1_CS, HIGH);
 
