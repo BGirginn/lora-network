@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PlatformIO: Refresh ESP32 compilation database",
+      "type": "process",
+      "command": "pio",
+      "args": ["run", "-d", "${workspaceFolder}/firmware/esp32-slave", "-e", "esp32dev", "-t", "compiledb"],
+      "options": {
+        "env": {
+          "PATH": "/opt/homebrew/bin:${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

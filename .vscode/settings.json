@@ -1,0 +1,5 @@
+{
+  "C_Cpp.default.compileCommands": [
+    "${workspaceFolder}/firmware/esp32-slave/compile_commands.json"
+  ]
+}
