@@ -10,6 +10,7 @@
             "includePath": [
                 "/Users/bgirgin/Desktop/lora-network/firmware/esp32-slave/include",
                 "/Users/bgirgin/Desktop/lora-network/firmware/esp32-slave/src",
+                "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/newlib/platform_include",
@@ -357,7 +358,6 @@
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/RainMaker/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SD_MMC/src",
-                "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPIFFS/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SimpleBLE/src",
                 "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/Ticker/src",
@@ -375,6 +375,7 @@
                 "path": [
                     "/Users/bgirgin/Desktop/lora-network/firmware/esp32-slave/include",
                     "/Users/bgirgin/Desktop/lora-network/firmware/esp32-slave/src",
+                    "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/newlib/platform_include",
@@ -722,7 +723,6 @@
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/RainMaker/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SD_MMC/src",
-                    "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SPIFFS/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/SimpleBLE/src",
                     "/Users/bgirgin/.platformio/packages/framework-arduinoespressif32/libraries/Ticker/src",
